@@ -15,6 +15,13 @@ if (!username || !password) {
 }
 
 app.disable('x-powered-by');
+
+// Render's health checker must be able to access this endpoint without credentials.
+app.get('/healthz', (_req, res) => {
+  res.status(200).type('text/plain').send('ok');
+});
+
+// All application routes remain password-protected.
 app.use(basicAuth({
   users: { [username]: password },
   challenge: true,
