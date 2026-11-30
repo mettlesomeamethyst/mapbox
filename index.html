@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f7" />
+    <title>Mapbox Vector Exporter</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">MAP DESIGN TOOL</div>
+          <h1>Mapbox Vector Exporter</h1>
+          <p>Preview a Mapbox Studio style and export a selected extent to SVG or PDF.</p>
+        </div>
+        <div class="privacy">Session-only token · Password protected</div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <div class="section-title">1. Map connection</div>
+          <label>Mapbox public access token
+            <input id="token" type="password" autocomplete="off" placeholder="pk.eyJ..." />
+          </label>
+          <label>Mapbox Style URL
+            <input id="style" type="text" placeholder="mapbox://styles/username/style-id" />
+          </label>
+          <div class="actions">
+            <button id="load" class="primary">Load map</button>
+            <span id="status" role="status">Enter your token and style URL to begin.</span>
+          </div>
+          <div class="hint">Use a public <code>pk.</code> token with the required style/tile access. The token is kept in this browser tab only and is not sent to this app's server.</div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">2. Geographic extent (WGS84)</div>
+          <p class="subtext">Enter the bounding box in decimal degrees. Coordinates are longitude / latitude.</p>
+          <div class="coords">
+            <label>West (min longitude)<input id="west" type="number" step="any" value="4.4800"></label>
+            <label>South (min latitude)<input id="south" type="number" step="any" value="51.9200"></label>
+            <label>East (max longitude)<input id="east" type="number" step="any" value="4.4900"></label>
+            <label>North (max latitude)<input id="north" type="number" step="any" value="51.9250"></label>
+          </div>
+          <div class="actions">
+            <button id="apply" disabled>Apply extent</button>
+            <span class="hint inline">You can also pan/zoom the map before exporting.</span>
+          </div>
+        </section>
+
+        <section class="map-panel">
+          <div class="map-heading">
+            <div>
+              <div class="section-title">3. Preview & export</div>
+              <div class="subtext">Use the export control on the map. Choose SVG or PDF and enable “Export as vector”.</div>
+            </div>
+            <div class="map-note">Vector export is experimental; some layers remain raster.</div>
+          </div>
+          <div id="map"><div class="map-placeholder">Your map preview will appear here.</div></div>
+        </section>
+
+        <section class="footnote">
+          <strong>Vector export notes</strong>
+          <ul>
+            <li>Fill, line and point layers can be exported as real vector paths.</li>
+            <li>Choose vector labels for editable text; label placement may differ slightly.</li>
+            <li>Raster imagery, hillshade, heatmaps, 3D extrusions and some effects remain raster or may force image export.</li>
+            <li>Mapbox Standard style and globe projection are not suitable for this experimental vector conversion.</li>
+            <li>Keep the required Mapbox / data-provider attribution in your final artwork.</li>
+          </ul>
+        </section>
+      </main>
+      <footer>Runs in your browser · Hosted on Render · Map data and styles are requested directly from Mapbox</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

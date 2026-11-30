@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mapbox-vector-exporter
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: APP_USER
+        sync: false
+      - key: APP_PASSWORD
+        sync: false

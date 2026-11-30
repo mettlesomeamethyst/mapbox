@@ -1,0 +1,21 @@
+{
+  "name": "mapbox-vector-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@watergis/mapbox-gl-export": "5.1.0",
+    "express": "^4.21.2",
+    "express-basic-auth": "^1.2.1",
+    "mapbox-gl": "^3.16.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}
